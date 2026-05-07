@@ -1,6 +1,6 @@
 ---
 name: api3-feed-manager-executor
-description: Executor-capable Api3 feed discovery, readiness, funding, and maintenance skill for downstream agent projects. Use when an agent needs decentralized data feeds on a supported chain and may need exact browser-assisted or signer-backed activation execution after discovery and dry-run planning.
+description: Plan and execute Api3 feed discovery, readiness checks, funding, activation, and maintenance for downstream agent projects. Use when an agent must not only inspect Api3 feed status but also, when explicitly requested, execute the supported browser-assisted or signer-backed funding path that can spend funds onchain. Default to discovery, readiness checks, and dry-run planning first.
 metadata:
   clawdis:
     homepage: https://github.com/daav3/agentic-lending-project
@@ -15,9 +15,11 @@ metadata:
 
 # Api3 Feed Manager (Executor)
 
-This skill is the oracle-enablement layer for agent-built projects that need reliable, decentralized, onchain data feeds.
+This is the executor-capable Api3 skill for agents that need to get a feed all the way from discovery to live funded status.
 
-This is the executor-capable variant: it can prepare and, when explicitly requested, submit funding transactions.
+It can prepare funding actions and, when explicitly requested, execute the supported onchain or browser-assisted activation path.
+
+That means this variant can influence real funds and must be treated as a guarded execution skill, not a planning-only helper.
 
 It is designed to let agents:
 - find the correct Api3 feed
@@ -32,9 +34,9 @@ without requiring manual coordination with the Api3 team.
 
 Use this skill when:
 - a project needs a reliable, onchain, decentralized price feed
-- an agent wants to deploy something that depends on a live oracle
-- an existing feed may need a top-up or runway check
-- a downstream skill or app needs feed activation as a prerequisite
+- an agent wants not just readiness analysis but actual feed activation or top-up execution when supported
+- an existing feed may need a runway check followed by a guarded funding action
+- a downstream skill or app needs feed activation as a prerequisite and execution authority is intentionally allowed
 
 ## Core modes
 
@@ -103,17 +105,19 @@ Collect these first when available:
 ## Operating rules
 
 1. Do not pretend a feed is active without checking.
-2. Distinguish clearly between:
+2. Make the execution boundary explicit before acting: plan-only, browser-assisted, exact executable, or unsupported.
+3. Distinguish clearly between:
    - feed missing
    - feed present but unfunded
    - feed available on another chain only
    - feed exists but agent lacks execution capability
-3. Prefer permissionless operation paths.
-4. If a step cannot be done permissionlessly, say exactly why.
-5. Return concrete feed identifiers and maintenance recommendations.
-6. If discovery is ambiguous, surface the ambiguity instead of guessing.
-7. Treat signer-backed execution as a guarded operator action, not a default background step.
-8. Prefer signer material from local runtime setup, never from committed files.
+4. Prefer permissionless operation paths.
+5. If a step cannot be done permissionlessly, say exactly why.
+6. Return concrete feed identifiers, execution classification, and maintenance recommendations.
+7. If discovery is ambiguous, surface the ambiguity instead of guessing.
+8. Treat signer-backed execution as a guarded operator action, not a default background step.
+9. Never hide that this variant can spend funds when the supported execution path is available.
+10. Prefer signer material from local runtime setup, never from committed files.
 
 ## Suggested workflow
 

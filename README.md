@@ -1,6 +1,8 @@
-# Api3 Feed Manager
+# Api3 Feed Manager Executor
 
-An OpenClaw skill for discovering Api3 feeds, checking whether they are live, classifying the activation/funding path, and executing the currently supported funding flows when possible. Default to discovery, readiness checks, and dry-run planning first; only use signer-backed execution when the operator explicitly asks for it.
+An OpenClaw executor skill for discovering Api3 feeds, checking whether they are live, classifying the activation or funding path, and executing the currently supported funding flows when possible. Default to discovery, readiness checks, and dry-run planning first; only use browser-assisted or signer-backed execution when the operator explicitly asks for it.
+
+This is the execution-capable sibling to the read-only Api3 feed manager. It is meant for users who want an agent to do the real funding or activation work when the supported path is available.
 
 ## What it helps with
 
@@ -25,6 +27,7 @@ An OpenClaw skill for discovering Api3 feeds, checking whether they are live, cl
 
 - provide universal pure-onchain automation for every funding case
 - pretend retired feeds are still available
+- hide the fact that it can spend funds when execution is available
 - replace `SKILL.md` as the agent-facing instruction file
 
 ## Main files
