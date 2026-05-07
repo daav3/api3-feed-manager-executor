@@ -1,0 +1,35 @@
+{
+  "name": "api3-feed-manager-executor-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Executor-capable OpenClaw skill and bundled CLI for Api3 feed discovery, funding-state classification, guarded activation execution, and browser-assisted fallback planning.",
+  "type": "commonjs",
+  "bin": {
+    "api3-feed-manager-executor": "scripts/bin/api3-feed-manager-executor.js"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "CHANGELOG.md",
+    "references",
+    "scripts"
+  ],
+  "keywords": [
+    "openclaw",
+    "skill",
+    "api3",
+    "oracle",
+    "feeds"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check scripts/api3-feed-manager-executor.js && node --check scripts/bin/api3-feed-manager-executor.js"
+  },
+  "dependencies": {
+    "@api3/contracts": "^37.0.0",
+    "@api3/dapi-management": "^4.13.0",
+    "ethers": "^6.15.0"
+  }
+}
