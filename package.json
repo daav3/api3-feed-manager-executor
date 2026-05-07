@@ -1,6 +1,6 @@
 {
   "name": "api3-feed-manager-executor-skill",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Execution-capable OpenClaw skill and bundled CLI for Api3 feed discovery, funding-state classification, guarded activation or top-up execution, and browser-assisted funding flows that can spend funds when explicitly allowed.",
   "type": "commonjs",
